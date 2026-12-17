@@ -1,4 +1,4 @@
-# w7s-cloud Github Action
+# W7S Deploy GitHub Action
 
 Reusable GitHub Action for deploying a repository to <org>.W7S.cloud/<repo> or any custom CNAME domain.
 
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v5
         if: github.event_name != 'schedule'
 
-      - uses: w7s-io/w7s-cloud@v1
+      - uses: w7s-io/w7s-deploy@v1
         with:
           token: ${{ github.token }}
           usage-check-only: ${{ github.event_name == 'schedule' }}
@@ -71,7 +71,7 @@ Deploy API warnings, such as a skipped `backend/` folder with no supported entry
 To receive Telegram notifications, start a chat with the W7S bot first. The bot replies with your chat id and a workflow example. Then add that id to the deploy step:
 
 ```yaml
-- uses: w7s-io/w7s-cloud@v1
+- uses: w7s-io/w7s-deploy@v1
   with:
     token: ${{ github.token }}
     telegram-chat-id: "123456789"
@@ -83,7 +83,7 @@ W7S stores the Telegram chat id against the repo/environment after a successful 
 To send live deployment status directly from the action through your own Telegram bot, add `telegram-bot-token`. In direct mode, W7S is not needed for the live Telegram message; the action sends the initial message and edits the same message while deployment progresses.
 
 ```yaml
-- uses: w7s-io/w7s-cloud@v1
+- uses: w7s-io/w7s-deploy@v1
   with:
     token: ${{ github.token }}
     telegram-chat-id: "123456789"
@@ -94,7 +94,7 @@ To show a Telegram message as soon as the workflow job starts, call the action o
 
 ```yaml
 - id: telegram-start
-  uses: w7s-io/w7s-cloud@v1
+  uses: w7s-io/w7s-deploy@v1
   with:
     telegram-notify-only: true
     telegram-status-stage: start
@@ -103,7 +103,7 @@ To show a Telegram message as soon as the workflow job starts, call the action o
 
 - uses: actions/checkout@v5
 
-- uses: w7s-io/w7s-cloud@v1
+- uses: w7s-io/w7s-deploy@v1
   with:
     token: ${{ github.token }}
     telegram-chat-id: "123456789"
@@ -132,7 +132,7 @@ jobs:
   logs:
     runs-on: ubuntu-latest
     steps:
-      - uses: w7s-io/w7s-cloud@v1
+      - uses: w7s-io/w7s-deploy@v1
         with:
           token: ${{ github.token }}
           logs-check-only: true
@@ -152,7 +152,7 @@ If the repo contains `w7s.json`, any names listed in its `vars` and `secrets` ar
 Example with runtime values:
 
 ```yaml
-- uses: w7s-io/w7s-cloud@v1
+- uses: w7s-io/w7s-deploy@v1
   env:
     PUBLIC_API_KEY: ${{ vars.PUBLIC_API_KEY }}
     PRIVATE_API_KEY: ${{ secrets.PRIVATE_API_KEY }}

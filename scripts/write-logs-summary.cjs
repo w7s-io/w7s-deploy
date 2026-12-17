@@ -75,7 +75,7 @@ const requestLogs = async (url) => {
     headers: {
       accept: "application/json",
       authorization: `Bearer ${token}`,
-      "user-agent": "w7s-cloud-action"
+      "user-agent": "w7s-deploy-action"
     }
   });
   const raw = await response.text();

@@ -182,7 +182,7 @@ const githubRequest = async (params) => {
       authorization: `Bearer ${params.token}`,
       "content-type": "application/json",
       "x-github-api-version": "2022-11-28",
-      "user-agent": "w7s-cloud-action"
+      "user-agent": "w7s-deploy-action"
     },
     body: params.body ? JSON.stringify(params.body) : undefined
   });
@@ -268,7 +268,7 @@ const issueBodyFor = (params) => {
   }
   lines.push("W7S returns HTTP `429` when a request would exceed an enforced daily limit.");
   lines.push(upgradeGuidance);
-  lines.push("This issue is updated by `w7s-io/w7s-cloud@v1` while warnings continue on the same UTC day.");
+  lines.push("This issue is updated by `w7s-io/w7s-deploy@v1` while warnings continue on the same UTC day.");
   return lines.join("\n");
 };
 
