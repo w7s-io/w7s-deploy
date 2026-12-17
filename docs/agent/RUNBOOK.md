@@ -9,6 +9,8 @@ node --check scripts/write-logs-summary.cjs
 git diff --check
 ```
 
+When verifying a usage warning, confirm both the GitHub Actions summary and any daily warning issue include the support and pricing guidance for higher limits.
+
 Test manifest identity by running:
 
 ```sh

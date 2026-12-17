@@ -5,6 +5,7 @@ const [, , responsePath, deployUrl] = process.argv;
 const token = process.env.W7S_DEPLOY_TOKEN || "";
 const issueToken = process.env.W7S_GITHUB_TOKEN || token;
 const issueWarningsInput = process.env.INPUT_USAGE_WARNINGS_ISSUE;
+const upgradeGuidance = "To increase these limits just write to support@w7s.io, more info can be found at: https://w7s.io/docs/pricing/";
 
 const asArray = (value) => Array.isArray(value) ? value : [];
 const code = (value) => `\`${String(value ?? "n/a")}\``;
@@ -151,6 +152,7 @@ const renderWarnings = (usagePayload, issueResult = null, options = {}) => {
   }
 
   lines.push("", "W7S returns HTTP `429` when a request would exceed an enforced daily limit.");
+  lines.push(upgradeGuidance);
   if (issueResult?.htmlUrl) {
     const action = issueResult.action === "updated"
       ? "Updated issue"
@@ -265,6 +267,7 @@ const issueBodyFor = (params) => {
     lines.push("", "No metric warnings were returned with the current usage response.", "");
   }
   lines.push("W7S returns HTTP `429` when a request would exceed an enforced daily limit.");
+  lines.push(upgradeGuidance);
   lines.push("This issue is updated by `w7s-io/w7s-cloud@v1` while warnings continue on the same UTC day.");
   return lines.join("\n");
 };
